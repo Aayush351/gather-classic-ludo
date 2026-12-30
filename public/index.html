@@ -1,1 +1,10 @@
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gather — Online Ludo</title><link rel="stylesheet" href="/style.css"><script src="/socket.io/socket.io.js"></script></head>
+<body><main class="shell">
+<header><div class="brand"><span class="mark">✦</span><div><b>GATHER</b><small>THE FRIENDS GAME</small></div></div><div class="online"><i></i> PRIVATE ONLINE ROOM</div></header>
+<section id="lobby" class="hero"><div class="eyebrow">FOUR FRIENDS. ONE BOARD.</div><h1>Good times<br><em>roll together.</em></h1><p>Create a private room and invite friends anywhere in the world.</p>
+<div class="panel"><label for="name">YOUR NAME</label><input id="name" maxlength="18" placeholder="Enter your name" value="Player 1"><div class="actions"><button id="create" class="primary">Create a room <span>↗</span></button><div class="join"><input id="roomCode" maxlength="6" placeholder="ROOM CODE"><button id="join" class="secondary">Join</button></div></div><div id="error" class="error"></div></div>
+<div class="rules"><span>✦ CLASSIC RULES</span><span>✦ UP TO 4 PLAYERS</span><span>✦ PLAY FROM ANYWHERE</span></div></section>
+<section id="game" class="game hidden"><div class="game-top"><div><div class="eyebrow">YOUR PRIVATE TABLE</div><h2>Room <span id="code"></span></h2></div><button id="copy" class="secondary">Copy invite code</button></div>
+<div class="game-layout"><div class="board-wrap"><div id="board" class="board"></div></div><aside class="side"><div class="players"><div class="side-title">PLAYERS <span id="count">0 / 4</span></div><div id="playerList"></div></div><div class="turn-card"><div class="side-title">CURRENT TURN</div><div id="turnName" class="turn-name">Waiting…</div><div id="dice" class="dice">–</div><button id="roll" class="primary wide">Roll dice</button><button id="pass" class="secondary wide hidden">Pass turn</button><p id="status">Waiting for four players to join.</p></div><div class="tip">HOW TO PLAY <p>Roll a six to bring a token onto the board. Tap one of your available tokens after rolling. Get all four tokens home first.</p></div></aside></div></section>
+<footer>GATHER LUDO <span>MADE FOR YOUR CREW</span></footer></main><script src="/game.js"></script></body></html>
