@@ -2,11 +2,13 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const crypto = require("crypto");
+const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
+app.get("/health", (_req, res) => res.status(200).send("ok"));
 
 const COLORS = ["red", "green", "yellow", "blue"];
 const START = { red: 0, green: 13, yellow: 26, blue: 39 };

@@ -1,23 +1,37 @@
-# Gather — Private Online Ludo
+# Gather Classic Ludo — 4-player online game
 
-A private, browser-based four-player Ludo starter using Node.js, Express and Socket.IO.
+This project is a browser-based multiplayer Ludo starter built with Node.js, Express and Socket.IO. It supports private six-character room codes and up to four players.
+
+## Game rules in this build
+- Roll **1 or 6** to bring a token out of the yard.
+- Roll a 6 to receive another turn.
+- Capture an opponent on a non-safe square.
+- Safe squares protect tokens from capture.
+- An exact roll is required to reach home.
+- First player to bring all four tokens home wins.
+
+## Deploy on Render
+Create a **Web Service** from this GitHub repository and use these settings:
+- Runtime / Language: Node
+- Branch: `main`
+- Root Directory: leave blank
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Instance type: Free (if available)
+
+The repository root must contain `package.json`, `server.js`, and the `public` folder. The `public` folder must contain `index.html`, `style.css`, and `game.js`. Do not upload only the files inside `public` without the folder itself.
+
+After deployment, open the `onrender.com` URL shown by Render. One player creates a room and shares the room code; the other three join using that code.
 
 ## Run locally
-1. Install Node.js 18 or newer.
-2. In this folder run `npm install`
-3. Run `npm start`
-4. Open `http://localhost:3000` in your browser.
+Requires Node.js 18 or newer. From this folder run:
 
-## Play with friends in other countries
-Deploy this folder as a Node web service on a host that supports persistent WebSocket connections (for example Render).
-- Build command: `npm install`
-- Start command: `npm start`
-- After deployment, share the public HTTPS URL with your friends.
-- One player creates a room; the other three enter the six-character room code.
+```bash
+npm install
+npm start
+```
 
-## Important
-This is an initial playable multiplayer build, not a production-certified Ludo implementation. It uses in-memory rooms, so rooms reset when the server restarts and players should stay on the same deployed instance. Refreshing/disconnecting currently removes a player; reconnect/rejoin persistence and polished animation/audio can be added next. The move logic implements a simplified classic track, captures, safe squares, one-or-one-or-six-to-enter, exact home roll and extra turn on six/capture. The board UI is an initial premium-style layout and can be refined.
+Then open `http://localhost:3000`.
 
-
-## Updated classic entry rule
-A token can now leave its yard on either a roll of **1 or 6**. The server and browser both enforce this rule.
+## Current limitations
+This is an initial playable version, not a production-certified Ludo implementation. Room state is stored in server memory, so rooms reset if the server restarts or sleeps, and a disconnected player is removed rather than automatically restored. For best results, all four players should join the same deployed service and avoid refreshing during a game.
